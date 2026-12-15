@@ -1,10 +1,14 @@
 # Advanced Apache Spark with Java
 
-Session 1 hands-on lab manual. Programming language is Java. The business domain is banking and financial services. The environment is Apache Spark 4.3.0, Java 17, Maven, and Docker.
+Hands-on lab manual for banking and financial services. The language is Java. The environment is Apache Spark 4.3.0, Java 17, Maven, and Docker.
 
-Follow the labs in order. Each lab is a separate manual with the scenario, the files to create, and every command. Lab 00 builds the cluster. Labs 01, 02, and 03 reuse that same project folder.
+Lab 00 builds the cluster. Every later lab uses that same `spark-java-training` folder. Session 1 labs build on each other. Session 2 labs are separate Java classes: you can start Lab 04, Lab 05, or Lab 06 without having completed the other two.
 
 ## Labs
+
+### Session 1
+
+Do these in order. Hands-on time is 145 minutes.
 
 | Lab | Manual | Duration | What you complete |
 | --- | --- | --- | --- |
@@ -12,6 +16,18 @@ Follow the labs in order. Each lab is a separate manual with the scenario, the f
 | 01 | [Java thread pools, ExecutorService, and parallel streams](labs/01-java-thread-pools-executorservice-and-parallel-streams.md) | 35 min | Fixed pools, a cached pool, and ForkJoinPool |
 | 02 | [Concurrent Spark jobs, FIFO and FAIR scheduling](labs/02-concurrent-spark-jobs-fifo-and-fair-scheduling.md) | 40 min | Three reports submitted together under FIFO, then FAIR |
 | 03 | [Spark memory, JVM profiling, and memory-leak debugging](labs/03-spark-memory-management-jvm-profiling-and-memory-leak-debugging.md) | 40 min | Cache retention, driver retention, and remediation |
+
+### Session 2
+
+These three labs share the Lab 00 cluster and the Maven project. They do not share Java classes or datasets. Hands-on time is 130 minutes.
+
+Teach Lab 05 before Lab 04 when the audience is new to Structured Streaming. The lab numbers follow the topic order: stateful operations, then the streaming introduction, then UDFs.
+
+| Lab | Manual | Duration | What you complete |
+| --- | --- | --- | --- |
+| 04 | [Stateful vs. stateless operations](labs/04-stateful-vs-stateless-operations.md) | 45 min | A rate-source stream, append mode, and a customer aggregation with a shared checkpoint |
+| 05 | [Introduction to Structured Streaming](labs/05-introduction-to-structured-streaming.md) | 45 min | A JSON file stream, micro-batches, and a checkpoint |
+| 06 | [User-defined functions](labs/06-user-defined-functions.md) | 40 min | Java UDFs from DataFrame code and SQL, compared with built-in expressions |
 
 Supporting material, including errors, commands, cleanup, the end-of-session questions, and the answer key:
 
@@ -25,7 +41,7 @@ Supporting material, including errors, commands, cleanup, the end-of-session que
 4. Mark the checklist at the end of the lab.
 5. If a command fails, open the troubleshooting appendix and repeat the failed step. Do not change the Spark or Java version to get past an error.
 
-The remaining session time is for explanation, a short break, and the assessment. Hands-on work is 145 minutes. The full session is 4 hours.
+Session 1 hands-on work is 145 minutes inside a 4-hour session. Session 2 hands-on work is 130 minutes inside a separate 4-hour session. The remaining time in each session is for explanation, a short break, and the assessment.
 
 ## Software used by every lab
 
@@ -42,7 +58,7 @@ Lab 00 has the full workstation setup. These are the versions the labs are writt
 
 Use a machine with at least 4 logical cores, 8 GB RAM, and 20 GB free disk. 16 GB RAM is the comfortable size for two workers. Python is not required.
 
-## Four-hour delivery schedule
+## Session 1 delivery schedule
 
 | Activity | Duration |
 | --- | --- |
@@ -57,7 +73,24 @@ Use a machine with at least 4 logical cores, 8 GB RAM, and 20 GB free disk. 16 G
 | Assessment and discussion | 10 min |
 | **Total** | **240 min** |
 
-Pre-download the Docker images and run a Maven build once before the session so the first `docker compose pull` does not consume the lab time.
+## Session 2 delivery schedule
+
+Recommended teaching order is Lab 05, then Lab 04, then Lab 06.
+
+| Activity | Duration |
+| --- | --- |
+| Recap of the cluster and the previous session | 10 min |
+| Structured Streaming fundamentals | 20 min |
+| Lab 05 – Introduction to Structured Streaming | 45 min |
+| Stateful and stateless explanation | 25 min |
+| Lab 04 – Stateful and stateless operations | 45 min |
+| Break | 10 min |
+| UDF concepts and performance | 25 min |
+| Lab 06 – Java UDF implementation | 40 min |
+| Assessment and production practices | 20 min |
+| **Total** | **240 min** |
+
+Pre-download the Docker images and run a Maven build once before either session so the first `docker compose pull` does not consume the lab time.
 
 ## Checked for this edition
 
@@ -71,5 +104,9 @@ These points were checked against the published Spark 4.3.0 documentation and th
 - Lab 00 expects sum `5050` for the integers 1 through 100.
 - Lab 01 expects 6 `REVIEW` and 6 `APPROVED` results.
 - Lab 03 expects both aggregations to print `1254975000`.
+- Lab 04's rate generator matches the published pattern: records 0–4 total C101 25000, C102 35000, C103 15000. Records 0–9 total C101 60000, C102 50000, C103 40000.
+- Lab 05's seven accepted payments total 117000, and the 1% fees total 1170.
+- Lab 06's one-million-row classification counts are HIGH 399980, LOW 200020, and MEDIUM 400000.
+- Spark 4.3.0 still documents `Trigger.ProcessingTime("5 seconds")`, `StreamingQueryProgress.prettyJson()`, and a shared checkpoint path for streaming state.
 
-Docker Desktop was not running on the authoring machine, so the cluster, `spark-submit`, and the Spark UI steps have not been executed end to end. Run Lab 00 once before the session.
+Docker Desktop was not running on the authoring machine, so the cluster, `spark-submit`, and the Spark UI steps have not been executed end to end. Run Lab 00 once before the session, and run Lab 04's shared-volume step before the stateful query.
