@@ -2,7 +2,7 @@
 
 Hands-on lab manual for banking and financial services. The language is Java. The environment is Apache Spark 4.3.0, Java 17, Maven, and Docker.
 
-Lab 00 builds the cluster. Every later lab uses that same `spark-java-training` folder. Session 1 labs build on each other. Session 2 labs are separate Java classes: you can start Lab 04, Lab 05, or Lab 06 without having completed the other two.
+Lab 00 builds the cluster. Every later lab uses that same `spark-java-training` folder. Session 1 labs build on each other. Sessions 2 and 3 are separate Java classes: you can start any lab in those sessions without completing the others in the same session.
 
 ## Labs
 
@@ -29,6 +29,16 @@ Teach Lab 05 before Lab 04 when the audience is new to Structured Streaming. The
 | 05 | [Introduction to Structured Streaming](labs/05-introduction-to-structured-streaming.md) | 45 min | A JSON file stream, micro-batches, and a checkpoint |
 | 06 | [User-defined functions](labs/06-user-defined-functions.md) | 40 min | Java UDFs from DataFrame code and SQL, compared with built-in expressions |
 
+### Session 3
+
+These three labs share the Lab 00 cluster and the Maven project. They do not share Java classes. Hands-on time is 155 minutes. Teach them in order: partitions and cache, then broadcast joins, then skew.
+
+| Lab | Manual | Duration | What you complete |
+| --- | --- | --- | --- |
+| 07 | [Partitioning, repartition, coalesce, and caching](labs/07-spark-partitioning-and-caching.md) | 55 min | Partition counts, shuffle versus coalesce, and a reused cached report |
+| 08 | [Broadcast joins](labs/08-spark-broadcast-joins.md) | 45 min | A sort-merge join and a broadcast hash join with the same regional totals |
+| 09 | [Data skew and salting](labs/09-spark-data-skew-and-salting.md) | 55 min | A hot customer key, salted join, and unchanged customer totals |
+
 Supporting material, including errors, commands, cleanup, the end-of-session questions, and the answer key:
 
 [Troubleshooting, commands, and assessment](labs/appendix-troubleshooting-commands-and-assessment.md)
@@ -41,7 +51,7 @@ Supporting material, including errors, commands, cleanup, the end-of-session que
 4. Mark the checklist at the end of the lab.
 5. If a command fails, open the troubleshooting appendix and repeat the failed step. Do not change the Spark or Java version to get past an error.
 
-Session 1 hands-on work is 145 minutes inside a 4-hour session. Session 2 hands-on work is 130 minutes inside a separate 4-hour session. The remaining time in each session is for explanation, a short break, and the assessment.
+Session 1 hands-on work is 145 minutes. Session 2 is 130 minutes. Session 3 is 155 minutes. Each sits inside its own 4-hour session. The remaining time is for explanation, a short break, and discussion.
 
 ## Software used by every lab
 
@@ -90,7 +100,24 @@ Recommended teaching order is Lab 05, then Lab 04, then Lab 06.
 | Assessment and production practices | 20 min |
 | **Total** | **240 min** |
 
-Pre-download the Docker images and run a Maven build once before either session so the first `docker compose pull` does not consume the lab time.
+## Session 3 delivery schedule
+
+Teach Lab 07, then Lab 08, then Lab 09.
+
+| Activity | Duration |
+| --- | --- |
+| Recap of the cluster and shuffle | 10 min |
+| Partitions, tasks, and caching | 20 min |
+| Lab 07 – Partitioning and caching | 55 min |
+| Broadcast joins | 15 min |
+| Lab 08 – Broadcast joins | 45 min |
+| Break | 10 min |
+| Skew and salting | 15 min |
+| Lab 09 – Data skew and salting | 55 min |
+| Compare the three techniques | 15 min |
+| **Total** | **240 min** |
+
+Pre-download the Docker images and run a Maven build once before a session so the first `docker compose pull` does not consume the lab time.
 
 ## Checked for this edition
 
@@ -108,5 +135,6 @@ These points were checked against the published Spark 4.3.0 documentation and th
 - Lab 05's seven accepted payments total 117000, and the 1% fees total 1170.
 - Lab 06's one-million-row classification counts are HIGH 399980, LOW 200020, and MEDIUM 400000.
 - Spark 4.3.0 still documents `Trigger.ProcessingTime("5 seconds")`, `StreamingQueryProgress.prettyJson()`, and a shared checkpoint path for streaming state.
+- Labs 07 and 08 both expect regional amount 500,500,000. Lab 09 expects customer 0 to own 800,000 rows and amount 400,800,000, with 50,000 hot rows on each of 16 salts.
 
 Docker Desktop was not running on the authoring machine, so the cluster, `spark-submit`, and the Spark UI steps have not been executed end to end. Run Lab 00 once before the session, and run Lab 04's shared-volume step before the stateful query.
